@@ -160,9 +160,21 @@ client's app ships.
     in `client.json`, [#38](https://github.com/peritrigkas/hugorewards/pull/38)),
     in Play testing 2026-11-02
   - [x] Production (2026-12-09): the app is in production on Play
-  - [ ] Release 1.0.1 (versionCode 2): built unsigned 2026-12-09 from master
-    (birthday treat and waiting rewards); to be signed with the upload key and
-    uploaded by the owner
+  - [x] Release 1.0.1 (versionCode 8; birthday treat) built and signed with the
+    Pretty Pretty upload key 2026-12-09 ([#42](https://github.com/peritrigkas/hugorewards/pull/42),
+    [#43](https://github.com/peritrigkas/hugorewards/pull/43)). Code 8, not 2:
+    Play already held code 7 on this listing (Hugo 1.0.6's number, likely a Hugo
+    build made while `android/` was still set to Pretty Pretty). Check what that
+    code-7 bundle contains and whether it was published
+- [ ] **Hugo 1.0.8 (versionCode 9)**: join recovers when the phone's saved account
+  no longer exists on the server (project paused or restored; every join failed
+  with `customers_user_id_fkey`, shown as "Couldn't join right now")
+  ([#44](https://github.com/peritrigkas/hugorewards/pull/44), [#45](https://github.com/peritrigkas/hugorewards/pull/45))
+  - [x] Signed AAB built 2026-12-09 (package and web files checked: Hugo only)
+  - [ ] Upload to Play and publish
+  - Build rule: after any client build, `npm run reset-client`, then
+    `npm run build` and `npx cap sync android` before a Hugo build. `reset-client`
+    restores `android/` but the synced web files are git-ignored and stay behind
 
 ## Decisions log
 
