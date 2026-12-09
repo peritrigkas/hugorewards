@@ -164,8 +164,8 @@ client's app ships.
     Pretty Pretty upload key 2026-12-09 ([#42](https://github.com/peritrigkas/hugorewards/pull/42),
     [#43](https://github.com/peritrigkas/hugorewards/pull/43)). Code 8, not 2:
     Play already held code 7 on this listing (Hugo 1.0.6's number, likely a Hugo
-    build made while `android/` was still set to Pretty Pretty). Check what that
-    code-7 bundle contains and whether it was published
+    build made while `android/` was still set to Pretty Pretty). It was the
+    previous submitted release on this listing; 1.0.1 (8) replaced it
 - [x] **Hugo 1.0.8 (versionCode 9)** (live 2026-12-09: published): join recovers when the phone's saved account
   no longer exists on the server (project paused or restored; every join failed
   with `customers_user_id_fkey`, shown as "Couldn't join right now")
