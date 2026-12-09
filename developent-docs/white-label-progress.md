@@ -160,7 +160,7 @@ client's app ships.
     in `client.json`, [#38](https://github.com/peritrigkas/hugorewards/pull/38)),
     in Play testing 2026-11-02
   - [x] Production (2026-12-09): the app is in production on Play
-  - [x] Release 1.0.1 (versionCode 8; birthday treat) built and signed with the
+  - [x] Release 1.0.1 (versionCode 8; birthday treat) published 2026-12-09; built and signed with the
     Pretty Pretty upload key 2026-12-09 ([#42](https://github.com/peritrigkas/hugorewards/pull/42),
     [#43](https://github.com/peritrigkas/hugorewards/pull/43)). Code 8, not 2:
     Play already held code 7 on this listing (Hugo 1.0.6's number, likely a Hugo
