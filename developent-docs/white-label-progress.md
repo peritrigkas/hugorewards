@@ -166,12 +166,12 @@ client's app ships.
     Play already held code 7 on this listing (Hugo 1.0.6's number, likely a Hugo
     build made while `android/` was still set to Pretty Pretty). Check what that
     code-7 bundle contains and whether it was published
-- [ ] **Hugo 1.0.8 (versionCode 9)**: join recovers when the phone's saved account
+- [x] **Hugo 1.0.8 (versionCode 9)** (live 2026-12-09: published): join recovers when the phone's saved account
   no longer exists on the server (project paused or restored; every join failed
   with `customers_user_id_fkey`, shown as "Couldn't join right now")
   ([#44](https://github.com/peritrigkas/hugorewards/pull/44), [#45](https://github.com/peritrigkas/hugorewards/pull/45))
   - [x] Signed AAB built 2026-12-09 (package and web files checked: Hugo only)
-  - [ ] Upload to Play and publish
+  - [x] Uploaded and published on Play 2026-12-09
   - Build rule: after any client build, `npm run reset-client`, then
     `npm run build` and `npx cap sync android` before a Hugo build. `reset-client`
     restores `android/` but the synced web files are git-ignored and stay behind
