@@ -1,7 +1,8 @@
-# Keeps the live Supabase project from pausing for inactivity (a paused project
-# makes the apps fail with "Couldn't join right now"). Runs one tiny database
-# read a day. If it fails, GitHub emails the repo owner, which also works as a
-# "the project is down" alert.
+# Keeps both Supabase projects from pausing for inactivity. A paused live project
+# makes the apps fail with "Couldn't join right now"; a paused scratch project
+# makes the database tests fail. Runs one tiny database read a day on each. If a
+# read fails, GitHub emails the repo owner, which also works as a "the project is
+# down" alert. The job name says which project it was.
 name: Supabase keep-alive
 
 on:
@@ -11,12 +12,24 @@ on:
 
 jobs:
   ping:
+    name: ping (${{ matrix.project }})
     runs-on: ubuntu-latest
+    strategy:
+      # One project being down must not stop the ping to the other.
+      fail-fast: false
+      matrix:
+        include:
+          - project: live
+            url_secret: SUPABASE_URL
+            key_secret: SUPABASE_ANON_KEY
+          - project: scratch
+            url_secret: SCRATCH_SUPABASE_URL
+            key_secret: SCRATCH_SUPABASE_ANON_KEY
     steps:
       - name: Read one row from tenants
         env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          SUPABASE_URL: ${{ secrets[matrix.url_secret] }}
+          SUPABASE_ANON_KEY: ${{ secrets[matrix.key_secret] }}
         run: |
           code=$(curl -s -o /tmp/out.json -w "%{http_code}" --retry 3 --retry-delay 10 \
             "$SUPABASE_URL/rest/v1/tenants?select=slug&limit=1" \
